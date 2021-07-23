@@ -20,3 +20,5 @@ BASE_DIR = os.path.dirname(APP_ROOT)
 
 KICAD_S3_ENDPOINT = _config('KICAD_S3_ENDPOINT', default='https://s3.cern.ch/')
 KICAD_S3_BUCKET = _config('KICAD_S3_BUCKET', default='kicad-downloads')
+
+REDIS_CN = _config('REDIS_CN', default='redis://localhost')

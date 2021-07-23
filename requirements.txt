@@ -6,3 +6,6 @@ fastapi==0.67.0
 
 # S3 Client (aws cli)
 boto3==1.18.5
+
+#redis
+aioredis==2.0.0b1

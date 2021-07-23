@@ -4,6 +4,7 @@ from app.routes import routes
 from app.resources import staticFiles, templates
 import app.config as config
 import app.data
+import app.redis
 
 application = FastAPI()
 application.debug = config.DEBUG
@@ -16,7 +17,8 @@ application.mount('/', routes)
 
 @application.on_event('startup')
 async def startup():
-    app.data.load()
+    await app.data.load()
+    await app.redis.init()
 
 
 @application.exception_handler(404)
