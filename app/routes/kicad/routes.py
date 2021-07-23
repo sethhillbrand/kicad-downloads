@@ -13,6 +13,8 @@ from app.models import *
 from app.resources import templates
 import app.data
 
+import app.s3
+
 application = FastAPI()
 
 @application.route('/')
@@ -42,7 +44,7 @@ async def get_explorer_view(request: Request) -> Response:
 
     explorer_data = platform_config['explorer'][ train ]
 
-    files = []
+    files = app.s3.fetch_s3_objects(explorer_data['prefix'])
 
     return templates.TemplateResponse("files/explorer.html", 
                                                     {

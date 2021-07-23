@@ -16,3 +16,7 @@ BASE_PCM_SOURCE = _config('BASE_PCM_SOURCE')
 
 APP_ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(APP_ROOT)
+
+
+KICAD_S3_ENDPOINT = _config('KICAD_S3_ENDPOINT', default='https://s3.cern.ch/')
+KICAD_S3_BUCKET = _config('KICAD_S3_BUCKET', default='kicad-downloads')
