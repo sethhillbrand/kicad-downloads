@@ -1,6 +1,5 @@
-aiofiles
-jinja2
-starlette
-uvicorn
-itsdangerous
-fastapi
+aiofiles==0.7.0
+Jinja2==3.0.1
+uvicorn==0.14.0
+itsdangerous==2.0.1
+fastapi==0.67.0
