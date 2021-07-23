@@ -18,8 +18,8 @@ application.mount('/', routes)
 
 @application.on_event('startup')
 async def startup():
-    app.data.load_platforms()
-    app.data.load_mirrors()
+    app.data.load()
+
 
 @application.exception_handler(404)
 async def not_found(request, exc):
