@@ -1,0 +1,35 @@
+{
+    "windows": {
+        "name": "Windows",
+        "icon": "fa-windows",
+        "architectures": {
+            "i686": {
+                "name": "32-bit"
+            },
+            "x86-64": {
+                "name": "64-bit"
+            }
+        },
+        "explorer": {
+            "nightlies": {
+                "prefix": "windows/nightly/",
+                "title": "Nightlies"
+            }
+        }
+    },
+    "macos": {
+        "name": "macOS",
+        "icon": "fa-apple",
+        "architectures": {
+            "unified": {
+                "name": "Unified"
+            }
+        },
+        "explorer": {
+            "nightlies": {
+                "prefix": "macos/nightly/",
+                "title": "Nightlies"
+            }
+        }
+    }
+}

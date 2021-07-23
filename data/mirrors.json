@@ -1,0 +1,32 @@
+[
+    {
+        "name": "OSDN",
+        "key": "osdn",
+        "icon": ""
+    },
+    {
+        "name": "CERN - Switzerland",
+        "key": "chcern",
+        "icon": ""
+    },
+    {
+        "name": "Futureware - Austria",
+        "key": "atfutureware",
+        "icon": ""
+    },
+    {
+        "name": "Chongqing University",
+        "key": "cncqu",
+        "icon": ""
+    },
+    {
+        "name": "Dongguan University of Technology",
+        "key": "cndgut",
+        "icon": ""
+    },
+    {
+        "name": "Tsinghua University",
+        "key": "cntuna",
+        "icon": ""
+    }
+]

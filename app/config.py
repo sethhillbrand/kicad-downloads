@@ -1,5 +1,6 @@
 from starlette.config import Config
 from starlette.datastructures import URL, Secret
+import os
 
 # Config will be read from environment variables and/or ".env" files.
 _config = Config(".env")
@@ -11,3 +12,7 @@ DATABASE_URL = _config('DATABASE_URL', default='')
 
 
 BASE_PCM_SOURCE = _config('BASE_PCM_SOURCE')
+
+
+APP_ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(APP_ROOT)
