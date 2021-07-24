@@ -10,7 +10,7 @@
                 "name": "64-bit"
             }
         },
-        "explorer": {
+        "explore": {
             "nightlies": {
                 "prefix": "windows/nightly/",
                 "title": "Nightlies"
@@ -33,7 +33,7 @@
                 "name": "Unified"
             }
         },
-        "explorer": {
+        "explore": {
             "nightlies": {
                 "prefix": "osx/nightly/",
                 "title": "Nightlies"
