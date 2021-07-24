@@ -21,11 +21,16 @@ import app.s3
 application = FastAPI()
 
 @application.route('/')
-async def index(request):
-    content = []
-    return JSONResponse(content)
+async def get_kicad_index(request):
+    platforms = app.data.platforms
 
-    
+    return templates.TemplateResponse("files/index.html", 
+                                                    {
+                                                        "request": request,
+                                                        "platforms": platforms
+                                                    })
+
+
 @application.route('/{platform}')
 async def get_platform_page(request: Request) -> Response:
     platform = request.path_params['platform']

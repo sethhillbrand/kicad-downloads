@@ -9,7 +9,7 @@ from .api import api_routes
 from .kicad import kicad_routes
 
 async def homebounce(request):
-    url = request.url_for("get_platform_page", **{"platform": "windows"})
+    url = request.url_for("get_kicad_index")
     return RedirectResponse(url)
 
 # mounted app can also be an instance of `Router()`

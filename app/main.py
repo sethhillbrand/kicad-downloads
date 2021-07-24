@@ -10,8 +10,6 @@ application = FastAPI()
 application.debug = config.DEBUG
 
 application.mount('/static', staticFiles, name='static')
-
-
 application.mount('/', routes)
 
 
