@@ -6,12 +6,12 @@ Create venv
 `virtualenv env`
 
 Activate venv
-`.\env\Scripts\activate`
+`./env/Scripts/activate`
 
 Install requirements
-`pip install -r requirements.txt`
+`pip install -r requirements/development.txt`
 
 
 
 === Restart session
-`.\env\Scripts\activate`
+`./env/Scripts/activate`
