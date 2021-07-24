@@ -1,0 +1,55 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Platform config structure",
+    "type": "object",
+    "additionalProperties": {
+      "type": "object",
+      "required": [
+        "icon",
+        "name"
+      ],
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "architectures": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "explore" :{
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "title",
+              "prefix"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }

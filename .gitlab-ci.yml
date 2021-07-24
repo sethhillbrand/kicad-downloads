@@ -2,6 +2,7 @@ variables:
     BASE_TAG: ${CI_REGISTRY}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/${CI_COMMIT_REF_SLUG}
 
 stages:
+  - test
   - build
 
 build_site_docker:
@@ -17,3 +18,11 @@ build_site_docker:
     - docker push "$CI_REGISTRY_IMAGE:latest"
   only:
     - master
+
+run_pytest:
+  image: python:3.8
+  stage: test
+  before_script:
+    - pip install -r requirements/development.txt
+  script:
+    - pytest -v
