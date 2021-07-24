@@ -9,3 +9,6 @@ boto3==1.18.5
 
 #redis
 aioredis==2.0.0b1
+
+#humanize
+humanize==3.10.0

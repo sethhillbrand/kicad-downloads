@@ -9,10 +9,11 @@ from fastapi.responses import JSONResponse, \
     
 from fastapi.requests import Request
 
+from operator import itemgetter
+
 from app.models import *
 from app.resources import templates
 import app.data
-
 import app.s3
 
 application = FastAPI()
@@ -29,7 +30,7 @@ async def get_platform_page(request: Request) -> Response:
     return JSONResponse(content)
     
 
-@application.route('/{platform}/view/{train}')
+@application.route('/{platform}/explorer/{train}')
 async def get_explorer_view(request: Request) -> Response:
     platform = request.path_params['platform']
     train = request.path_params['train']
@@ -42,13 +43,17 @@ async def get_explorer_view(request: Request) -> Response:
     if train not in platform_config['explorer']:
         raise HTTPException(status_code=404, detail="Unknown train")
 
-    explorer_data = platform_config['explorer'][ train ]
+    train_data = platform_config['explorer'][ train ]
 
-    files = app.s3.fetch_s3_objects(explorer_data['prefix'])
+    files = app.s3.fetch_s3_objects(train_data['prefix'])
+
+    files = files.values()
+    files = sorted(files, key=itemgetter('last_modified'), reverse=True)
 
     return templates.TemplateResponse("files/explorer.html", 
                                                     {
                                                         "request": request,
                                                         "platform": platform_config, 
+                                                        "train": train_data,
                                                         "files": files
                                                     })

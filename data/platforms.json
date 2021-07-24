@@ -27,7 +27,7 @@
         },
         "explorer": {
             "nightlies": {
-                "prefix": "macos/nightly/",
+                "prefix": "osx/nightly/",
                 "title": "Nightlies"
             }
         }

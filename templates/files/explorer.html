@@ -5,9 +5,22 @@
 	<div class="row">
 		<div class="col-lg-8 col-lg-offset-2 col-sm-12">
 			<div class="page-heading">
-				<h1>KiCad Downloads</h1>
+				<h1>{{ platform["name"] }} {{ train["title"] }}</h1>
       		</div>
-      		{{ platform["name"] }}
+			<table class="table-striped table-condensed">
+				<tr>
+					<th>File</th>
+					<th>Last Modified</th>
+					<th>Size</th>
+				</tr>
+   		 		{% for item in files %}
+				<tr>
+					<td><a href="#">{{ item.filename }}</a></td>
+					<td>{{item.last_modified | naturaldate }}</td>
+					<td>{{ item.size | naturalsize }}</td>
+				</tr>
+				{% endfor %}
+			</table>
 		</div>
 	</div>
 </div>
