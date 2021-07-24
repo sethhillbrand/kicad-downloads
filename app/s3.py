@@ -16,7 +16,7 @@ def fetch_s3_objects(prefix) -> Dict[str, S3File]:
     for item in response['Contents']:
         filename = item['Key']
         filename = filename.replace(prefix,"")
-        objects[item['Key']] = S3File(filename=filename,
+        objects[filename] = S3File(filename=filename,
                                         key=item['Key'],
                                         last_modified=item['LastModified'], 
                                         size=item['Size'])

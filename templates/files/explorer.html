@@ -15,7 +15,9 @@
 				</tr>
    		 		{% for item in files %}
 				<tr>
-					<td><a href="#">{{ item.filename }}</a></td>
+					<td><a href="{{ url_for('get_explorer_download', **{'platform': platform_key, 'train': train_key, 'filename': item.filename }) }}">
+						{{ item.filename }}</a>
+					</td>
 					<td>{{item.last_modified | naturaldate }}</td>
 					<td>{{ item.size | naturalsize }}</td>
 				</tr>
