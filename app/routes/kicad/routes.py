@@ -32,7 +32,7 @@ async def get_platform_page(request: Request) -> Response:
     return JSONResponse(content)
     
 
-@application.route('/{platform}/explorer/{train}')
+@application.route('/{platform}/explore/{train}')
 async def get_explorer_view(request: Request) -> Response:
     platform = request.path_params['platform']
     train = request.path_params['train']
@@ -63,7 +63,7 @@ async def get_explorer_view(request: Request) -> Response:
                                                     })
 
 
-@application.route('/{platform}/explorer/{train}/download/{filename}')
+@application.route('/{platform}/explore/{train}/download/{filename}')
 async def get_explorer_download(request: Request) -> Response:
     
     platform = request.path_params['platform']
