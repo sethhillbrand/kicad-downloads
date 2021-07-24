@@ -3,26 +3,32 @@
 {% block content %}
 <div class="container">
 	<div class="row">
-		<div class="col-lg-8 col-lg-offset-2 col-sm-12">
+		<div class="col-lg-12">
 			<div class="page-heading">
 				<h1>{{ platform["name"] }} {{ train["title"] }}</h1>
       		</div>
-			<table class="table-striped table-condensed">
-				<tr>
-					<th>File</th>
-					<th>Last Modified</th>
-					<th>Size</th>
-				</tr>
-   		 		{% for item in files %}
-				<tr>
-					<td><a href="{{ url_for('get_explore_download', **{'platform': platform_key, 'train': train_key, 'filename': item.filename }) }}">
-						{{ item.filename }}</a>
-					</td>
-					<td>{{item.last_modified | naturaldate }}</td>
-					<td>{{ item.size | naturalsize }}</td>
-				</tr>
-				{% endfor %}
-			</table>
+			<div class="table-responsive">
+				<table class="table-striped table-condensed" width="100%">
+					<thead>
+						<tr>
+							<th>File</th>
+							<th>Last Modified</th>
+							<th>Size</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for item in files %}
+						<tr>
+							<td><a href="{{ url_for('get_explore_download', **{'platform': platform_key, 'train': train_key, 'filename': item.filename }) }}">
+								{{ item.filename }}</a>
+							</td>
+							<td>{{item.last_modified | naturaldate }}</td>
+							<td>{{ item.size | naturalsize }}</td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
 		</div>
 	</div>
 </div>

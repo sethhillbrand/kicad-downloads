@@ -28,8 +28,20 @@ async def index(request):
     
 @application.route('/{platform}')
 async def get_platform_page(request: Request) -> Response:
-    content = []
-    return JSONResponse(content)
+    platform = request.path_params['platform']
+
+    if platform not in app.data.platforms:
+        raise HTTPException(status_code=404, detail="Unknown platform")
+
+    platform_config = app.data.platforms[platform]
+
+    return templates.TemplateResponse("files/platform.html", 
+                                                    {
+                                                        "request": request,
+                                                        "platform_key": platform,
+                                                        "platform": platform_config, 
+                                                    })
+
     
 
 @application.route('/{platform}/explore/{train}')

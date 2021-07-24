@@ -13,15 +13,18 @@
         "explore": {
             "nightlies": {
                 "prefix": "windows/nightly/",
-                "title": "Nightlies"
+                "title": "Nightlies",
+                "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected."
             },
             "5.1-testing": {
                 "prefix": "windows/testing/5.1/",
-                "title": "5.1 Testing"
+                "title": "5.1 Testing",
+                "description": "Builds of updated 5.1 source code, these may contain bug fixes the stable releases do not yet."
             },
             "stable": {
                 "prefix": "windows/stable/",
-                "title": "Stable Releases"
+                "title": "All Stable Releases",
+                "description": "Builds of all of KiCad's previous stable releases beginning with 4.0."
             }
         }
     },
@@ -36,15 +39,18 @@
         "explore": {
             "nightlies": {
                 "prefix": "osx/nightly/",
-                "title": "Nightlies"
+                "title": "Nightlies",
+                "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected."
             },
             "5.1-testing": {
                 "prefix": "osx/testing/5.1/",
-                "title": "5.1 Testing"
+                "title": "5.1 Testing",
+                "description": "Builds of updated 5.1 source code, these may contain bug fixes the stable releases do not yet."
             },
             "stable": {
                 "prefix": "osx/stable/",
-                "title": "Stable Releases"
+                "title": "All Stable Releases",
+                "description": "Builds of all of KiCad's previous stable releases beginning with 4.0."
             }
         }
     }
