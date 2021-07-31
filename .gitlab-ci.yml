@@ -20,7 +20,7 @@ build_site_docker:
     - master
 
 run_pytest:
-  image: python:3.8
+  image: python:3.9
   stage: test
   before_script:
     - pip install -r requirements/development.txt
