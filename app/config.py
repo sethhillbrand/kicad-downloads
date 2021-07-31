@@ -10,10 +10,6 @@ TESTING = _config('TESTING', cast=bool, default=False)
 SESSION_SECRET_KEY = _config('SESSION_SECRET_KEY', cast=Secret)         # casting as secret to minimize exposing its value in tracebacks, etc.
 DATABASE_URL = _config('DATABASE_URL', default='')
 
-
-BASE_PCM_SOURCE = _config('BASE_PCM_SOURCE')
-
-
 APP_ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(APP_ROOT)
 
