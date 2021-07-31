@@ -50,6 +50,10 @@ graceful_timeout = int(graceful_timeout_str)
 timeout = int(timeout_str)
 keepalive = int(keepalive_str)
 
+# Assuming we are inside a load balanced network
+# We can't predefine the load balancer IPs
+forwarded_allow_ips = "*"
+
 
 # For debugging and testing
 log_data = {
