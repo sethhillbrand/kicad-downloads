@@ -7,7 +7,6 @@ _config = Config(".env")
 
 DEBUG = _config('DEBUG', cast=bool, default=False)
 TESTING = _config('TESTING', cast=bool, default=False)
-SESSION_SECRET_KEY = _config('SESSION_SECRET_KEY', cast=Secret)         # casting as secret to minimize exposing its value in tracebacks, etc.
 DATABASE_URL = _config('DATABASE_URL', default='')
 
 APP_ROOT = os.path.dirname(os.path.abspath(__file__))
