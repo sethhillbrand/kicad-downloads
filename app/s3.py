@@ -13,12 +13,13 @@ def fetch_s3_objects(prefix) -> Dict[str, S3File]:
     response = s3_client.list_objects_v2(Bucket=KICAD_S3_BUCKET, Prefix=prefix)
 
     objects = {}
-    for item in response['Contents']:
-        filename = item['Key']
-        filename = filename.replace(prefix,"")
-        objects[filename] = S3File(filename=filename,
-                                        key=item['Key'],
-                                        last_modified=item['LastModified'], 
-                                        size=item['Size'])
+    if 'Contents' in response:
+        for item in response['Contents']:
+            filename = item['Key']
+            filename = filename.replace(prefix,"")
+            objects[filename] = S3File(filename=filename,
+                                            key=item['Key'],
+                                            last_modified=item['LastModified'], 
+                                            size=item['Size'])
 
     return objects
