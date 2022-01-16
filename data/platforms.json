@@ -16,10 +16,10 @@
                 "title": "Nightlies",
                 "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected."
             },
-            "5.1-testing": {
-                "prefix": "windows/testing/5.1/",
-                "title": "5.1 Testing",
-                "description": "Builds of updated 5.1 source code, these may contain bug fixes the stable releases do not yet."
+            "6.0-testing": {
+                "prefix": "windows/testing/6.0/",
+                "title": "6.0 Testing",
+                "description": "Builds of updated 6.0 source code, these may contain bug fixes the stable releases do not yet."
             },
             "stable": {
                 "prefix": "windows/stable/",
@@ -42,10 +42,10 @@
                 "title": "Nightlies",
                 "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected."
             },
-            "5.1-testing": {
-                "prefix": "osx/testing/5.1/",
-                "title": "5.1 Testing",
-                "description": "Builds of updated 5.1 source code, these may contain bug fixes the stable releases do not yet."
+            "6.0-testing": {
+                "prefix": "osx/testing/6.0/",
+                "title": "6.0 Testing",
+                "description": "Builds of updated 6.0 source code, these may contain bug fixes the stable releases do not yet."
             },
             "stable": {
                 "prefix": "osx/stable/",
