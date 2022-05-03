@@ -10,6 +10,8 @@ build_site_docker:
   services:
     - docker:dind
   stage: build
+  tags:
+    - docker
   before_script:
     - docker info
     - docker login -u $CI_REGISTRY_USER -p "$CI_BUILD_TOKEN" "$CI_REGISTRY"
