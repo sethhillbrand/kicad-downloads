@@ -22,7 +22,7 @@ build_site_docker:
     - master
 
 run_pytest:
-  image: python:3.9
+  image: python:3.10
   stage: test
   before_script:
     - pip install --disable-pip-version-check --no-cache-dir poetry
