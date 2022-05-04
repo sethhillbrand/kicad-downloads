@@ -25,6 +25,7 @@ run_pytest:
   image: python:3.9
   stage: test
   before_script:
-    - pip install -r requirements/development.txt
+    - pip install --disable-pip-version-check --no-cache-dir poetry
+    - poetry config virtualenvs.create false && poetry install --no-root --no-dev
   script:
     - pytest -v
