@@ -1,5 +1,0 @@
--r base.txt
-
-gunicorn
-
-sentry-sdk==1.5.8

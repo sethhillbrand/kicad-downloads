@@ -1,17 +1,26 @@
 == Local Setup
 
-=== venv setup
+kicad-downloads utilizes poetry[https://python-poetry.org/] to handle dependencies and ensure reproducible builds.
 
-Create venv
-`virtualenv env`
+=== Usage with VSCode
+After cloning the repo and opening it in VSCode. 
 
-Activate venv
-`./env/Scripts/activate`
+You should execute `poetry install` to install dependencies and
+`poetry shell` to trigger the creation of a poetry venv for the project.
 
-Install requirements
-`pip install -r requirements/development.txt`
+After the venv is created, you need to switch VSCode to use the poetry created virtualenv as the interpreter.
 
+=== Adding dependencies
 
+Simply execute `poetry add <package>`
 
-=== Restart session
-`./env/Scripts/activate`
+It is highly recommended you pay attention to the versioning selector.
+
+For example ^3.0.0 selects 3.0.0 to 4.0.0
+~ selects 3.1.0 to <3.2.0
+
+=== Updating/modifying dependencies
+
+Modify the pyproject.toml declaration for a dependency and then execute
+
+`poetry update <package>`

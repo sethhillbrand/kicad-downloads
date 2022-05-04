@@ -1,4 +1,4 @@
-FROM python:3.9-slim
+FROM python:3.10-slim
 
 # Setup our base environment
 COPY ./docker/start.sh /start.sh
@@ -8,14 +8,14 @@ COPY ./docker/gunicorn_conf.py /gunicorn_conf.py
 COPY ./docker/start-reload.sh /start-reload.sh
 RUN chmod +x /start-reload.sh
 
-
 # Now copy over the app
 COPY . /app
 WORKDIR /app/
 
 ENV PYTHONPATH=/app
 
-RUN pip install --no-cache-dir -r requirements/production.txt
+RUN pip install --disable-pip-version-check --no-cache-dir poetry
+RUN poetry config virtualenvs.create false && poetry install --no-root --no-dev
 
 ENV APP_MODULE="app.main"
 ENV PORT=8081
