@@ -12,8 +12,12 @@ DATABASE_URL = _config('DATABASE_URL', default='')
 APP_ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(APP_ROOT)
 
+KICAD_CERN_S3_ENDPOINT = _config('KICAD_CERN_S3_ENDPOINT', default='https://s3.cern.ch/')
+KICAD_CERN_S3_BUCKET = _config('KICAD_CERN_S3_BUCKET', default='kicad-downloads')
 
-KICAD_S3_ENDPOINT = _config('KICAD_S3_ENDPOINT', default='https://s3.cern.ch/')
-KICAD_S3_BUCKET = _config('KICAD_S3_BUCKET', default='kicad-downloads')
+KICAD_R2_ENDPOINT = _config('KICAD_R2_ENDPOINT', default='')
+KICAD_R2_KEY_ID = _config('KICAD_R2_KEY_ID', default='')
+KICAD_R2_ACCESS_KEY = _config('KICAD_R2_ACCESS_KEY', default='')
+KICAD_R2_PUBLIC = _config('KICAD_R2_PUBLIC', default='')
 
 REDIS_CN = _config('REDIS_CN', default='redis://localhost')

@@ -1,16 +1,25 @@
 import boto3
 from botocore import UNSIGNED
 from botocore.client import Config
-from app.config import KICAD_S3_ENDPOINT, KICAD_S3_BUCKET
-from app.models.s3 import S3File
+from app.models.s3 import S3File, S3Resource, S3APIAccess
 from typing import Dict
 
-s3_client = boto3.client('s3',
-                config=Config(signature_version=UNSIGNED),
-                endpoint_url=KICAD_S3_ENDPOINT)
 
-def fetch_s3_objects(prefix) -> Dict[str, S3File]:
-    response = s3_client.list_objects_v2(Bucket=KICAD_S3_BUCKET, Prefix=prefix)
+
+def fetch_s3_objects(prefix: str, resource: S3Resource) -> Dict[str, S3File]:
+
+    if resource['api_mode'] == S3APIAccess.PUBLIC:
+        s3_client = boto3.client('s3',
+                        config=Config(signature_version=UNSIGNED),
+                        endpoint_url=resource['api_endpoint'])
+                        
+    else:
+        s3_client = boto3.client('s3',
+                        endpoint_url=resource['api_endpoint'],
+                        aws_access_key_id=resource['key_id'],
+                        aws_secret_access_key=resource['access_key'])
+
+    response = s3_client.list_objects_v2(Bucket=resource['bucket'], Prefix=prefix)
 
     objects = {}
     if 'Contents' in response:
@@ -24,5 +33,7 @@ def fetch_s3_objects(prefix) -> Dict[str, S3File]:
                                                 key=item['Key'],
                                                 last_modified=item['LastModified'], 
                                                 size=item['Size'])
+
+    del s3_client
 
     return objects
