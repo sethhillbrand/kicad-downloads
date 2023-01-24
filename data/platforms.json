@@ -44,7 +44,7 @@
                 "prefix": "osx/nightly/",
                 "title": "Nightlies",
                 "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected.",
-                "mirror": "r2"
+                "mirror": "chcern"
             },
             "6.0-testing": {
                 "prefix": "osx/testing/6.0/",
