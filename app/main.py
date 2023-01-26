@@ -4,7 +4,6 @@ from app.routes import routes
 from app.resources import staticFiles, templates
 import app.config as config
 import app.data
-import app.redis
 
 if not config.DEBUG:
     import sentry_sdk
@@ -23,7 +22,6 @@ application.mount('/', routes)
 @application.on_event('startup')
 async def startup():
     await app.data.load()
-    await app.redis.init()
 
 
 @application.exception_handler(404)

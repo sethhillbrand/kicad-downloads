@@ -96,7 +96,7 @@ async def get_explore_view(request: Request) -> Response:
 
     s3_resource = __get_s3_resource(train_data['mirror'])
 
-    files = app.s3.fetch_s3_objects(train_data['prefix'], s3_resource)
+    files = await app.s3.fetch_s3_objects(train_data['prefix'], s3_resource)
 
     files = files.values()
     files = sorted(files, key=itemgetter('last_modified'), reverse=True)
@@ -130,7 +130,7 @@ async def get_explore_download(request: Request) -> Response:
 
     s3_resource = __get_s3_resource(train_data['mirror'])
 
-    files = app.s3.fetch_s3_objects(train_data['prefix'], s3_resource)
+    files = await app.s3.fetch_s3_objects(train_data['prefix'], s3_resource)
 
     filename = request.path_params['filename']
 
