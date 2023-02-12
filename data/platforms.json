@@ -17,10 +17,10 @@
                 "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected.",
                 "mirror": "r2"
             },
-            "6.0-testing": {
-                "prefix": "windows/testing/6.0/",
-                "title": "6.0 Testing",
-                "description": "Builds of updated 6.0 source code, these may contain bug fixes the stable releases do not yet.",
+            "7.0-testing": {
+                "prefix": "windows/testing/7.0/",
+                "title": "7.0 Testing",
+                "description": "Builds of updated 7.0 source code, these may contain bug fixes the stable releases do not yet.",
                 "mirror": "chcern"
             },
             "stable": {
@@ -46,10 +46,10 @@
                 "description": "Builds of the KiCad source code on a daily basis. These are intended for willing testers but bugs are to be expected.",
                 "mirror": "chcern"
             },
-            "6.0-testing": {
-                "prefix": "osx/testing/6.0/",
-                "title": "6.0 Testing",
-                "description": "Builds of updated 6.0 source code, these may contain bug fixes the stable releases do not yet.",
+            "7.0-testing": {
+                "prefix": "osx/testing/7.0/",
+                "title": "7.0 Testing",
+                "description": "Builds of updated 7.0 source code, these may contain bug fixes the stable releases do not yet.",
                 "mirror": "chcern"
             },
             "stable": {
