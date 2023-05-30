@@ -26,9 +26,13 @@ async def fetch_s3_objects(prefix: str, resource: S3Resource) -> Dict[str, S3Fil
                                                 aws_access_key_id=resource.get('key_id',''),
                                                 aws_secret_access_key=resource.get('access_key','')) as s3_client:
 
-            response = await s3_client.list_objects_v2(Bucket=resource['bucket'], Prefix=prefix)
-
             objects = {}
+
+            try:
+                response = await s3_client.list_objects_v2(Bucket=resource['bucket'], Prefix=prefix)
+            except:
+                return objects
+
             if 'Contents' in response:
                 for item in response['Contents']:
                     filename = item['Key']
