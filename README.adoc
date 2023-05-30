@@ -10,6 +10,8 @@ You should execute `poetry install` to install dependencies and
 
 After the venv is created, you need to switch VSCode to use the poetry created virtualenv as the interpreter.
 
+TIP: If using VSCode, you may want to use `poetry config virtualenvs.in-project true` before calling `poetry install` or `poetry shell`
+
 === Adding dependencies
 
 Simply execute `poetry add <package>`
