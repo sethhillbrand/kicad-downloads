@@ -8,6 +8,9 @@
             },
             "x86-64": {
                 "name": "64-bit"
+            },
+            "arm64": {
+                "name": "ARM64"
             }
         },
         "explore": {
