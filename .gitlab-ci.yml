@@ -36,6 +36,7 @@ include:
 
 container_scanning:
   variables:
+    CS_QUIET: ""
     CS_IMAGE: $CI_REGISTRY_IMAGE:latest
     gemnasium-dependency_scanning:
 
