@@ -31,8 +31,14 @@ run_pytest:
     - pytest -v
 
 include:
-  template: Security/Container-Scanning.gitlab-ci.yml
+  - template: Security/Container-Scanning.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
 
 container_scanning:
   variables:
     CS_IMAGE: $CI_REGISTRY_IMAGE:latest
+    gemnasium-dependency_scanning:
+
+gemnasium-dependency_scanning:
+  image:
+    name: $CI_TEMPLATE_REGISTRY_HOST/security-products/gemnasium-python:4-python-3.10
