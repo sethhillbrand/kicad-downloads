@@ -21,6 +21,7 @@ build_site_docker:
   only:
     - master
 
+
 run_pytest:
   image: python:3.10
   stage: test
@@ -29,3 +30,7 @@ run_pytest:
     - poetry config virtualenvs.create false && poetry install --no-root
   script:
     - pytest -v
+
+    
+include:
+  template: Security/Container-Scanning.gitlab-ci.yml
