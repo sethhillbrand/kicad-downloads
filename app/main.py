@@ -5,11 +5,13 @@ from app.resources import staticFiles, templates
 import app.config as config
 import app.data
 
-if not config.DEBUG:
+if config.SENTRY_DSN:
     import sentry_sdk
 
     sentry_sdk.init(
-        "https://51c9c866139b4e50a21dfcd6f9a81639@o1171731.ingest.sentry.io/6300639"
+        dsn=config.SENTRY_DSN,
+        
+        traces_sample_rate=0.05,
     )
 
 application = FastAPI()

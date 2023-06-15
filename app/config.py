@@ -21,3 +21,5 @@ KICAD_R2_ACCESS_KEY = _config('KICAD_R2_ACCESS_KEY', default='')
 KICAD_R2_PUBLIC = _config('KICAD_R2_PUBLIC', default='')
 
 REDIS_CN = _config('REDIS_CN', default='redis://localhost')
+
+SENTRY_DSN = _config('SENTRY_DSN', default='')
