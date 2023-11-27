@@ -1,0 +1,41 @@
+{
+    "version": "7.0.9",
+    "release_date": "2023-11-08",
+    "details_url": "https://www.kicad.org/blog/2023/11/KiCad-7.0.9-Release/",
+    "downloads": [
+        {
+            "os": "windows",
+            "arch": "amd64",
+            "filename": "kicad-7.0.9-x86_64.exe",
+            "mirrors": [
+                { 
+                    "key": "github",
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/7.0.9/kicad-7.0.9-x86_64.exe" 
+                }
+            ],
+            "checksums": [
+                {
+                    "type": "sha256",
+                    "value": "4a1a29863b2624fd80fea200c76e67636f6e9843035fa391d1802bdae2ecd029"
+                }
+            ]
+        },
+        {
+            "os": "macos",
+            "arch": "unified",
+            "filename": "kicad-unified-universal-7.0.9.dmg",
+            "mirrors": [
+                { 
+                    "key": "github",
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/7.0.9/kicad-unified-universal-7.0.9.dmg" 
+                }
+            ],
+            "checksums": [
+                {
+                    "type": "sha256",
+                    "value": "0e626521850594596d30711967216203e85343e0ed59f552336975fef6caa7dc"
+                }
+            ]
+        }
+    ]
+}
