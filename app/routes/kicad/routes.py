@@ -12,6 +12,8 @@ from fastapi.requests import Request
 from operator import itemgetter
 import urllib.parse
 
+from prometheus_client import Counter
+
 from app.models.s3 import S3Resource, S3APIAccess
 from app.resources import templates
 from app.config import KICAD_CERN_S3_ENDPOINT, KICAD_CERN_S3_BUCKET, KICAD_R2_ENDPOINT, KICAD_R2_KEY_ID, KICAD_R2_ACCESS_KEY, KICAD_R2_PUBLIC
@@ -38,6 +40,7 @@ cfr2_s3 : S3Resource = {
 
 
 application = FastAPI()
+download_hits_counter = Counter('explore_downloads', 'Explore Downloads', ['platform', 'train','file'])
 
 
 @application.route('/')
@@ -139,5 +142,7 @@ async def get_explore_download(request: Request) -> Response:
 
     file = files[filename]
     url = urllib.parse.urljoin(s3_resource['public_base_url']+"/", file['key'])
+
+    download_hits_counter.labels(platform, train, filename).inc()
 
     return RedirectResponse(url, status_code=307)

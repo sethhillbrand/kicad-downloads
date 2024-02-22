@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.requests import Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse, \
     Response
@@ -8,24 +9,42 @@ from app.models.api.v1 import *
 import app.data as appdata
 import semver
 
+import datetime
+
+from prometheus_client import Counter
+
+update_hits_counter = Counter('update_requests', 'Update Requests', ['yymm','platform', 'arch','current_version','country'])
+
 app = FastAPI()
 
 @app.route('/')
-async def index(request):
+async def index(request: Request):
     content = []
     return JSONResponse(content)
 
+def record_hit(requestModel: UpdateGetRequestModel, request: Request):
+    last_check: datetime.datetime | None = None
+    if requestModel.last_check != "":
+        last_check = datetime.datetime.fromisoformat(requestModel.last_check)
+    count_cutoff = datetime.datetime.today() - datetime.timedelta(days=1)
+
+    if( last_check == None or last_check < count_cutoff ):
+        yymm = datetime.datetime.now().strftime('%y%m')
+        update_hits_counter.labels(yymm, requestModel.platform, requestModel.arch, requestModel.current_version).inc()
+
 @app.post('/update')
-async def post_update(requestModel: UpdateGetRequestModel) -> Response:
+async def post_update(requestModel: UpdateGetRequestModel, request: Request) -> Response:
     current_version = requestModel.current_version
 
     try:
         client_release = semver.Version.parse(current_version)
     except ValueError:
         return Response(status_code=404)
-    
+
     client_release = semver.Version.parse(current_version)
     configured_release = semver.Version.parse(appdata.status['latest_update_release'])
+
+    record_hit(requestModel, request)
 
     if configured_release <= client_release:
         return Response(status_code=204)
