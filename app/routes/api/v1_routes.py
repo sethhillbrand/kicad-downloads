@@ -13,7 +13,7 @@ import datetime
 
 from prometheus_client import Counter
 
-update_hits_counter = Counter('update_requests', 'Update Requests', ['yymm','platform', 'arch','current_version'])
+update_hits_counter = Counter('update_requests', 'Update Requests', ['date','platform', 'arch','current_version'])
 
 app = FastAPI()
 
@@ -26,11 +26,12 @@ def record_hit(requestModel: UpdateGetRequestModel, request: Request):
     last_check: datetime.datetime | None = None
     if requestModel.last_check != "":
         last_check = datetime.datetime.fromisoformat(requestModel.last_check)
-    count_cutoff = datetime.datetime.today() - datetime.timedelta(days=1)
+
+    count_cutoff = datetime.datetime.today().replace(minute=0, hour=0, second=0, microsecond=0)
 
     if( last_check == None or last_check < count_cutoff ):
-        yymm = datetime.datetime.now().strftime('%y%m')
-        update_hits_counter.labels(yymm, requestModel.platform, requestModel.arch, requestModel.current_version).inc()
+        date = datetime.datetime.now().strftime('%Y-%m')
+        update_hits_counter.labels(date, requestModel.platform, requestModel.arch, requestModel.current_version).inc()
 
 @app.post('/update')
 async def post_update(requestModel: UpdateGetRequestModel, request: Request) -> Response:
