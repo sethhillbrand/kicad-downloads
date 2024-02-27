@@ -13,7 +13,7 @@ import datetime
 
 from prometheus_client import Counter
 
-update_hits_counter = Counter('update_requests', 'Update Requests', ['yymm','platform', 'arch','current_version','country'])
+update_hits_counter = Counter('update_requests', 'Update Requests', ['yymm','platform', 'arch','current_version'])
 
 app = FastAPI()
 
