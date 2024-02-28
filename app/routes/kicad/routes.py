@@ -19,7 +19,7 @@ from app.resources import templates
 from app.config import KICAD_CERN_S3_ENDPOINT, KICAD_CERN_S3_BUCKET, KICAD_R2_ENDPOINT, KICAD_R2_KEY_ID, KICAD_R2_ACCESS_KEY, KICAD_R2_PUBLIC
 import app.data
 import app.s3
-
+import os
 
 cern_s3 : S3Resource = { 
                             'api_endpoint': KICAD_CERN_S3_ENDPOINT,
@@ -40,7 +40,16 @@ cfr2_s3 : S3Resource = {
 
 
 application = FastAPI()
-download_hits_counter = Counter('kidl_explore_downloads', 'Explore Downloads', ['platform', 'train','file'])
+
+from prometheus_client import CollectorRegistry, Counter, multiprocess, REGISTRY
+
+if "PROMETHEUS_MULTIPROC_DIR" in os.environ:
+    registry = CollectorRegistry()
+    multiprocess.MultiProcessCollector(registry)
+else:
+    registry = REGISTRY
+
+download_hits_counter = Counter('kidl_explore_downloads', 'Explore Downloads', ['platform', 'train','file'], registry=registry)
 
 
 @application.route('/')

@@ -10,10 +10,17 @@ import app.data as appdata
 import semver
 
 import datetime
+import os
 
-from prometheus_client import Counter
+from prometheus_client import CollectorRegistry, Counter, multiprocess, REGISTRY
 
-update_hits_counter = Counter('kidl_update_requests', 'Update Requests', ['date','platform', 'arch','current_version'])
+if "PROMETHEUS_MULTIPROC_DIR" in os.environ:
+    registry = CollectorRegistry()
+    multiprocess.MultiProcessCollector(registry)
+else:
+    registry = REGISTRY
+
+update_hits_counter = Counter('kidl_update_requests', 'Update Requests', ['date','platform', 'arch','current_version'], registry=registry)
 
 app = FastAPI()
 
