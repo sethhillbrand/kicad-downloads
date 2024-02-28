@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi_utils.tasks import repeat_every
 
-from app.routes import routes
+from app.routes.api import api_routes
+from app.routes.kicad import kicad_routes
+from app.routes import root_router
 from app.resources import staticFiles, templates
 import app.config as config
 import app.data
@@ -20,13 +22,15 @@ if config.SENTRY_DSN:
 application = FastAPI()
 application.debug = config.DEBUG
 
+application.include_router( root_router )
 application.mount('/static', staticFiles, name='static')
-application.mount('/', routes)
+application.mount('/api', api_routes)
+application.mount('/kicad', kicad_routes)
 
 # Remove the default prom metrics they will just annoy us
-prom.REGISTRY.unregister(prom.PROCESS_COLLECTOR)
-prom.REGISTRY.unregister(prom.PLATFORM_COLLECTOR)
-prom.REGISTRY.unregister(prom.GC_COLLECTOR)
+#prom.REGISTRY.unregister(prom.PROCESS_COLLECTOR)
+#prom.REGISTRY.unregister(prom.PLATFORM_COLLECTOR)
+#prom.REGISTRY.unregister(prom.GC_COLLECTOR)
 
 
 @application.on_event('startup')

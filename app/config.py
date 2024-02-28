@@ -27,3 +27,6 @@ SENTRY_DSN = _config('SENTRY_DSN', default='')
 METRICS_PUSHGATEWAY = _config('METRICS_PUSHGATEWAY', default='')
 METRICS_PUSHGATEWAY_USER = _config('METRICS_PUSHGATEWAY_USER', default='')
 METRICS_PUSHGATEWAY_PASS = _config('METRICS_PUSHGATEWAY_PASS', default='')
+
+METRICS_USER = _config('METRICS_USER', default='')
+METRICS_PASS = _config('METRICS_PASS', default='')
