@@ -9,6 +9,7 @@ from starlette.responses import Response
 
 import gzip
 import prometheus_client as prom
+from prometheus_client import multiprocess
 import os
 import secrets
 import app.config as config
@@ -56,7 +57,7 @@ async def get_metrics(request: Request) -> Response:
     ephemeral_registry = prom.REGISTRY
     if "PROMETHEUS_MULTIPROC_DIR" in os.environ:
         ephemeral_registry = prom.CollectorRegistry()
-        prom.multiprocess.MultiProcessCollector(ephemeral_registry)
+        multiprocess.MultiProcessCollector(ephemeral_registry)
 
     if "gzip" in request.headers.get("Accept-Encoding", ""):
         resp = Response(
