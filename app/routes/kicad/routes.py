@@ -40,7 +40,7 @@ cfr2_s3 : S3Resource = {
 
 
 application = FastAPI()
-download_hits_counter = Counter('explore_downloads', 'Explore Downloads', ['platform', 'train','file'])
+download_hits_counter = Counter('kidl_explore_downloads', 'Explore Downloads', ['platform', 'train','file'])
 
 
 @application.route('/')
