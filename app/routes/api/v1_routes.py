@@ -20,7 +20,7 @@ if "PROMETHEUS_MULTIPROC_DIR" in os.environ:
 else:
     registry = REGISTRY
 
-update_hits_counter = Counter('kidl_update_requests', 'Update Requests', ['date','platform', 'arch','current_version'], registry=registry)
+update_hits_counter = Counter('kidl_update_requests', 'Update Requests', ['date','platform', 'arch','current_version','lang'], registry=registry)
 
 app = FastAPI()
 
@@ -38,7 +38,7 @@ def record_hit(requestModel: UpdateGetRequestModel, request: Request):
 
     if( last_check == None or last_check < count_cutoff ):
         date = datetime.datetime.now().strftime('%Y-%m')
-        update_hits_counter.labels(date, requestModel.platform, requestModel.arch, requestModel.current_version).inc()
+        update_hits_counter.labels(date, requestModel.platform, requestModel.arch, requestModel.current_version, requestModel.lang).inc()
 
 @app.post('/update')
 async def post_update(requestModel: UpdateGetRequestModel, request: Request) -> Response:
