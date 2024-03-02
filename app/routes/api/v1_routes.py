@@ -54,7 +54,7 @@ async def post_update(requestModel: UpdateGetRequestModel, request: Request) -> 
 
     record_hit(requestModel, request)
 
-    if configured_release <= client_release:
+    if client_release >= configured_release:
         return Response(status_code=204)
 
     if not appdata.status['latest_update_release'] in appdata.releases:
