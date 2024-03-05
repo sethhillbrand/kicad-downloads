@@ -55,9 +55,10 @@ async def post_update(requestModel: UpdateGetRequestModel, request: Request) -> 
     # testing builds use a git-describe generated trailer i.e.
     # -<commitcountfromtag>-g<hash>, the default is also -unknown
     # lets only support a prelease tag of -rc<#> for now
-    valid_prerelease_regex = re.compile(r"rc\d+")
-    if not valid_prerelease_regex.match(client_release.prerelease):
-        client_release = client_release.replace(prerelease = '')
+    if client_release.prerelease:
+        valid_prerelease_regex = re.compile(r"rc\d+")
+        if not valid_prerelease_regex.match(client_release.prerelease):
+            client_release = client_release.replace(prerelease = '')
 
     configured_release = semver.Version.parse(appdata.status['latest_update_release'])
 
