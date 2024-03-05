@@ -11,6 +11,7 @@ import semver
 
 import datetime
 import os
+import re
 
 from prometheus_client import CollectorRegistry, Counter, multiprocess, REGISTRY
 
@@ -50,6 +51,14 @@ async def post_update(requestModel: UpdateGetRequestModel, request: Request) -> 
         return Response(status_code=404)
 
     client_release = semver.Version.parse(current_version)
+    
+    # testing builds use a git-describe generated trailer i.e.
+    # -<commitcountfromtag>-g<hash>, the default is also -unknown
+    # lets only support a prelease tag of -rc<#> for now
+    valid_prerelease_regex = re.compile(r"rc\d+")
+    if not valid_prerelease_regex.match(client_release.prerelease):
+        client_release = client_release.replace(prerelease = '')
+
     configured_release = semver.Version.parse(appdata.status['latest_update_release'])
 
     record_hit(requestModel, request)
