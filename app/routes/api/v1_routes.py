@@ -35,7 +35,7 @@ def record_hit(requestModel: UpdateGetRequestModel, request: Request):
     if requestModel.last_check != "":
         last_check = datetime.datetime.fromisoformat(requestModel.last_check)
 
-    count_cutoff = datetime.datetime.today().replace(minute=0, hour=0, second=0, microsecond=0)
+    count_cutoff = datetime.datetime.today().replace(minute=0, hour=0, second=0, microsecond=0, day=1)
 
     if( last_check == None or last_check < count_cutoff ):
         date = datetime.datetime.now().strftime('%Y-%m')
