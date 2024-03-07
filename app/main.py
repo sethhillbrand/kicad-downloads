@@ -28,9 +28,9 @@ application.mount('/api', api_routes)
 application.mount('/kicad', kicad_routes)
 
 # Remove the default prom metrics they will just annoy us
-#prom.REGISTRY.unregister(prom.PROCESS_COLLECTOR)
-#prom.REGISTRY.unregister(prom.PLATFORM_COLLECTOR)
-#prom.REGISTRY.unregister(prom.GC_COLLECTOR)
+prom.REGISTRY.unregister(prom.PROCESS_COLLECTOR)
+prom.REGISTRY.unregister(prom.PLATFORM_COLLECTOR)
+prom.REGISTRY.unregister(prom.GC_COLLECTOR)
 
 
 @application.on_event('startup')
