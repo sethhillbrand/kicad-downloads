@@ -1,0 +1,58 @@
+{
+    "version": "8.0.3",
+    "release_date": "2024-06-04",
+    "details_url": "https://www.kicad.org/blog/2024/06/KiCad-8.0.3-Release/",
+    "downloads": [
+        {
+            "os": "windows",
+            "arch": "amd64",
+            "filename": "kicad-8.0.3-x86_64.exe",
+            "mirrors": [
+                { 
+                    "key": "github",
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.3/kicad-8.0.3-x86_64.exe" 
+                }
+            ],
+            "checksums": [
+                {
+                    "type": "sha256",
+                    "value": "d58f7c12b67eb1ec130e7b47b621ee4ff212d254ec9cf26fab42121baa02fa4c"
+                }
+            ]
+        },        
+        {
+            "os": "windows",
+            "arch": "arm64",
+            "filename": "kicad-8.0.3-arm64.exe",
+            "mirrors": [
+                { 
+                    "key": "github",
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.3/kicad-8.0.3-arm64.exe" 
+                }
+            ],
+            "checksums": [
+                {
+                    "type": "sha256",
+                    "value": "c85cfc103ffcbbd604221cae1893df8edb280cc1fbb4051a1cd2180050da1133"
+                }
+            ]
+        },
+        {
+            "os": "macos",
+            "arch": "unified",
+            "filename": "kicad-unified-universal-8.0.3.dmg",
+            "mirrors": [
+                { 
+                    "key": "github",
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.3/kicad-unified-universal-8.0.3.dmg" 
+                }
+            ],
+            "checksums": [
+                {
+                    "type": "sha256",
+                    "value": "1ab14c1b35342350f30317b9d0548e0d3b1fa76517459d6d26698bc7e431b7da"
+                }
+            ]
+        }
+    ]
+}
