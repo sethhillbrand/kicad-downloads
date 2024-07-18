@@ -8,9 +8,9 @@
             "arch": "amd64",
             "filename": "kicad-8.0.2-x86_64.exe",
             "mirrors": [
-                { 
+                {
                     "key": "github",
-                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.2/kicad-8.0.2-x86_64.exe" 
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.2/kicad-8.0.2-x86_64.exe"
                 }
             ],
             "checksums": [
@@ -19,15 +19,15 @@
                     "value": "e142a7fe0d23a74e6de43b3d852efa2b60bb718f75066c82521795391011cb46"
                 }
             ]
-        },        
+        },
         {
             "os": "windows",
             "arch": "arm64",
-            "filename": "kicad-8.0.2-x86_64.exe",
+            "filename": "kicad-8.0.2-arm64.exe",
             "mirrors": [
-                { 
+                {
                     "key": "github",
-                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.2/kicad-8.0.2-arm64.exe" 
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.2/kicad-8.0.2-arm64.exe"
                 }
             ],
             "checksums": [
@@ -42,9 +42,9 @@
             "arch": "unified",
             "filename": "kicad-unified-universal-8.0.2.dmg",
             "mirrors": [
-                { 
+                {
                     "key": "github",
-                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.2/kicad-unified-universal-8.0.2.dmg" 
+                    "path": "https://github.com/KiCad/kicad-source-mirror/releases/download/8.0.2/kicad-unified-universal-8.0.2.dmg"
                 }
             ],
             "checksums": [
