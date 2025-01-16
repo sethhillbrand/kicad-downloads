@@ -16,7 +16,7 @@ ENV PYTHONPATH=/app
 ENV PROMETHEUS_MULTIPROC_DIR="/tmp/prometheus-metrics"
 
 RUN pip install --disable-pip-version-check --no-cache-dir poetry
-RUN poetry config virtualenvs.create false && poetry install --no-root --no-dev
+RUN poetry config virtualenvs.create false && poetry install --no-root --without dev
 
 RUN mkdir -m 777 -p "${PROMETHEUS_MULTIPROC_DIR}"
 
