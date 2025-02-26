@@ -26,6 +26,12 @@
                 "description": "Builds of updated 8.0 source code, these may contain bug fixes the stable releases do not yet.",
                 "mirror": "chcern"
             },
+            "9.0-testing": {
+                "prefix": "windows/testing/9.0/",
+                "title": "9.0 Testing",
+                "description": "Builds of updated 9.0 source code, these may contain bug fixes the stable releases do not yet.",
+                "mirror": "chcern"
+            },
             "stable": {
                 "prefix": "windows/stable/",
                 "title": "All Stable Releases",
